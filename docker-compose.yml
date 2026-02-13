@@ -1,0 +1,10 @@
+services:
+  flamegraph-demo:
+    image: java-async-profiler-sample:latest
+    privileged: true
+    environment:
+      - PROFILE_DURATION=30
+      - PROFILE_OUTPUT=flamegraph.html
+      - PROFILE_EVENT=cpu
+    volumes:
+      - ./output:/output
