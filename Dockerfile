@@ -2,6 +2,7 @@ FROM eclipse-temurin:11-jdk
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     procps \
+    findutils \
     && rm -rf /var/lib/apt/lists/*
 
 COPY async-profiler-3.0-linux-x64 /opt/async-profiler
@@ -17,7 +18,8 @@ COPY entrypoint.sh /app/entrypoint.sh
 RUN chmod +x /app/entrypoint.sh
 
 ENV PROFILE_DURATION=30
-ENV PROFILE_OUTPUT=flamegraph.html
 ENV PROFILE_EVENT=cpu
+ENV PROFILE_INTERVAL=300
+ENV PROFILE_MAX_FILES=10
 
 ENTRYPOINT ["/app/entrypoint.sh"]

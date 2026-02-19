@@ -1,16 +1,20 @@
 #!/bin/bash
 set -euo pipefail
 
-# Start the Java application in the background
-java -jar /app/app.jar &
-JAVA_PID=$!
+# Start the profiler scheduler in the background
+/opt/async-profiler/profile.sh &
+PROFILER_PID=$!
 
-echo "Waiting 2s for the application to start..."
+# Graceful shutdown: stop profiler when the Java app exits
+cleanup() {
+    echo "Stopping profiler scheduler..."
+    kill "$PROFILER_PID" 2>/dev/null || true
+    wait "$PROFILER_PID" 2>/dev/null || true
+}
+trap cleanup EXIT
+
+echo "Waiting 2s before starting profiler schedule..."
 sleep 2
 
-# Run the profiler
-/opt/async-profiler/profile.sh
-
-# Stop the Java application
-kill "$JAVA_PID" 2>/dev/null || true
-wait "$JAVA_PID" 2>/dev/null || true
+# Run the Java application in the foreground
+exec java -jar /app/app.jar

@@ -4,7 +4,8 @@ services:
     privileged: true
     environment:
       - PROFILE_DURATION=30
-      - PROFILE_OUTPUT=flamegraph.html
       - PROFILE_EVENT=cpu
+      - PROFILE_INTERVAL=300
+      - PROFILE_MAX_FILES=10
     volumes:
       - ./output:/output
